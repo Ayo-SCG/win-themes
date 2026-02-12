@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Win Theme Builder | Ayo Strategic Consulting Group</title>
+<style>
+:root {
+  --teal: #5E8894;
+  --teal-dark: #4A6F79;
+  --teal-light: #7BA3AE;
+  --teal-bg: rgba(94, 136, 148, 0.08);
+  --green: #60870C;
+  --green-light: #7BA530;
+  --green-bg: rgba(96, 135, 12, 0.08);
+  --gold: #D4A017;
+  --gold-light: #E8BE4A;
+  --gold-bg: rgba(212, 160, 23, 0.10);
+  --red: #C55A5A;
+  --red-light: #D88080;
+  --red-bg: rgba(197, 90, 90, 0.08);
+  --neutral-light: #F5F7FA;
+  --neutral-med: #E4E8EC;
+  --neutral-dark: #6B7C8A;
+  --text-primary: #1E2D3A;
+  --text-secondary: #4A5B6A;
+  --white: #FFFFFF;
+  --shadow-sm: 0 1px 3px rgba(30, 45, 58, 0.06), 0 1px 2px rgba(30, 45, 58, 0.04);
+  --shadow-md: 0 4px 14px rgba(30, 45, 58, 0.08), 0 2px 6px rgba(30, 45, 58, 0.04);
+  --shadow-lg: 0 10px 30px rgba(30, 45, 58, 0.10), 0 4px 10px rgba(30, 45, 58, 0.04);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --font-body: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --transition-fast: 0.2s ease;
+  --transition-med: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--neutral-light);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(94,136,148,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(96,135,12,0.03) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(212,160,23,0.02) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  padding: 12px 0 20px;
+  opacity: 0;
+  animation: fadeDown 0.6s ease forwards;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(94,136,148,0.3);
+}
+.logo-icon svg { width: 20px; height: 20px; }
+
+.logo-text {
+  font-size: 14px; font-weight: 600; color: var(--teal);
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+/* Progress */
+.progress-container {
+  padding: 16px 0 8px;
+  opacity: 0; transform: translateY(-10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.progress-container.visible { opacity: 1; transform: translateY(0); }
+
+.progress-steps {
+  display: flex; align-items: center; justify-content: center;
+}
+
+.progress-step {
+  display: flex; flex-direction: column; align-items: center;
+  position: relative; z-index: 1;
+}
+
+.step-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--white); border: 2.5px solid var(--neutral-med);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--neutral-dark);
+  transition: all var(--transition-med); position: relative; z-index: 2;
+}
+
+.progress-step.active .step-dot {
+  border-color: var(--teal); background: var(--teal); color: var(--white);
+  box-shadow: 0 0 0 4px rgba(94,136,148,0.15), var(--shadow-sm);
+  transform: scale(1.08);
+}
+.progress-step.completed .step-dot {
+  border-color: var(--green); background: var(--green); color: var(--white);
+}
+
+.step-label {
+  font-size: 11px; font-weight: 500; color: var(--neutral-dark);
+  margin-top: 6px; white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+.progress-step.active .step-label { color: var(--teal); font-weight: 600; }
+.progress-step.completed .step-label { color: var(--green); }
+
+.step-connector {
+  width: 60px; height: 3px; background: var(--neutral-med);
+  border-radius: 2px; margin: 0 4px; margin-bottom: 22px;
+  transition: background var(--transition-med);
+}
+.step-connector.filled { background: linear-gradient(90deg, var(--green), var(--teal)); }
+
+/* Card */
+.card {
+  background: var(--white); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); padding: 40px 36px;
+  border: 1px solid rgba(228,232,236,0.6);
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--teal-light), var(--green));
+  opacity: 0.9;
+}
+
+/* Screens */
+.screen {
+  display: none; opacity: 0; transform: translateY(16px); flex: 1;
+}
+.screen.active {
+  display: flex; flex-direction: column;
+  animation: slideIn 0.45s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.screen.slide-out {
+  animation: slideOut 0.3s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes slideIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideOut { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-16px); } }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes scaleIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+
+/* Welcome */
+.welcome-card { text-align: center; padding: 52px 40px 44px; }
+
+.welcome-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--teal-bg); border: 1px solid rgba(94,136,148,0.15);
+  padding: 6px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 600; color: var(--teal);
+  letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 24px;
+}
+
+.welcome-title {
+  font-size: 30px; font-weight: 800; color: var(--text-primary);
+  line-height: 1.25; margin-bottom: 8px; letter-spacing: -0.5px;
+}
+.welcome-subtitle {
+  font-size: 17px; color: var(--teal); font-weight: 600; margin-bottom: 20px;
+}
+.welcome-desc {
+  font-size: 15px; color: var(--text-secondary); line-height: 1.7;
+  max-width: 580px; margin: 0 auto 28px;
+}
+
+.welcome-features { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+
+.feature-item {
+  background: var(--neutral-light); border-radius: var(--radius-md);
+  padding: 20px 16px; border: 1px solid var(--neutral-med);
+  transition: all var(--transition-fast);
+}
+.feature-item:hover { border-color: var(--teal-light); box-shadow: var(--shadow-sm); }
+
+.feature-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 10px; font-size: 18px;
+}
+.feature-icon.fi-1 { background: var(--teal-bg); color: var(--teal); }
+.feature-icon.fi-2 { background: var(--green-bg); color: var(--green); }
+.feature-icon.fi-3 { background: var(--gold-bg); color: var(--gold); }
+
+.feature-text { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+
+.welcome-meta {
+  display: flex; align-items: center; justify-content: center;
+  gap: 24px; margin-bottom: 28px; flex-wrap: wrap;
+}
+.meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.meta-icon { width: 18px; height: 18px; color: var(--teal); }
+
+.privacy-note {
+  font-size: 12px; color: var(--neutral-dark); margin-bottom: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.privacy-note svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 32px; border-radius: var(--radius-sm);
+  font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+  transition: all var(--transition-fast); font-family: var(--font-body);
+  text-decoration: none; line-height: 1;
+}
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; }
+.btn-lg { padding: 16px 40px; font-size: 16px; border-radius: var(--radius-md); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: var(--white); box-shadow: 0 3px 12px rgba(94,136,148,0.3);
+}
+.btn-primary:hover { box-shadow: 0 5px 20px rgba(94,136,148,0.4); transform: translateY(-1px); }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #C29315);
+  color: var(--white); box-shadow: 0 3px 12px rgba(212,160,23,0.3);
+}
+.btn-gold:hover { box-shadow: 0 5px 20px rgba(212,160,23,0.4); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--neutral-light); color: var(--text-secondary);
+  border: 1.5px solid var(--neutral-med);
+}
+.btn-secondary:hover { background: var(--white); border-color: var(--teal-light); color: var(--teal); }
+
+.btn-outline { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+.btn-outline:hover { background: var(--teal-bg); }
+
+.nav-buttons {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 32px; gap: 12px;
+}
+
+/* Form */
+.section-header { margin-bottom: 28px; }
+.section-number {
+  font-size: 12px; font-weight: 700; color: var(--teal);
+  letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px;
+}
+.section-title {
+  font-size: 24px; font-weight: 700; color: var(--text-primary);
+  margin-bottom: 6px; letter-spacing: -0.3px;
+}
+.section-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+.form-group { margin-bottom: 24px; }
+.form-group:last-of-type { margin-bottom: 0; }
+
+.form-label { display: block; font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.form-hint { display: block; font-size: 12.5px; color: var(--neutral-dark); margin-bottom: 8px; line-height: 1.5; }
+
+.form-input, .form-textarea, .form-select {
+  width: 100%; padding: 12px 16px;
+  border: 1.5px solid var(--neutral-med); border-radius: var(--radius-sm);
+  font-size: 14px; font-family: var(--font-body); color: var(--text-primary);
+  background: var(--white); transition: all var(--transition-fast); line-height: 1.5;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  outline: none; border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(94,136,148,0.12);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: #A8B5BF; }
+.form-textarea { min-height: 100px; resize: vertical; }
+
+.form-select {
+  appearance: none; cursor: pointer; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236B7C8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+
+.optional-tag {
+  font-size: 11px; font-weight: 500; color: var(--neutral-dark);
+  background: var(--neutral-light); padding: 2px 8px; border-radius: 4px;
+  margin-left: 6px; vertical-align: middle;
+}
+
+/* Slider */
+.slider-container { padding: 8px 0; }
+.slider-labels { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.slider-label-text { font-size: 12px; color: var(--neutral-dark); font-weight: 500; }
+
+.slider-track {
+  position: relative; width: 100%; height: 8px;
+  background: var(--neutral-med); border-radius: 4px; cursor: pointer;
+}
+.slider-fill {
+  position: absolute; top: 0; left: 0; height: 100%;
+  background: linear-gradient(90deg, var(--teal-light), var(--teal));
+  border-radius: 4px; transition: width 0.15s ease;
+}
+.slider-thumb {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 24px; height: 24px; background: var(--white);
+  border: 3px solid var(--teal); border-radius: 50%;
+  cursor: grab; box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s ease; z-index: 2;
+}
+.slider-thumb:hover { box-shadow: 0 0 0 4px rgba(94,136,148,0.15); }
+.slider-thumb:active { cursor: grabbing; }
+
+.slider-value-display {
+  text-align: center; margin-top: 12px;
+  font-size: 14px; font-weight: 600; color: var(--teal);
+}
+.slider-dots { display: flex; justify-content: space-between; padding: 0 2px; margin-top: 6px; }
+.slider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--neutral-med); }
+
+/* Validation */
+.form-input.error, .form-textarea.error, .form-select.error { border-color: var(--red); }
+.error-msg { font-size: 12px; color: var(--red); margin-top: 4px; display: none; }
+.error-msg.visible { display: block; }
+
+/* Results */
+.results-header { text-align: center; margin-bottom: 32px; }
+.results-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--green-bg); border: 1px solid rgba(96,135,12,0.2);
+  color: var(--green); padding: 6px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.8px;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.results-title { font-size: 26px; font-weight: 800; color: var(--text-primary); margin-bottom: 6px; }
+.results-company { font-size: 16px; color: var(--teal); font-weight: 600; }
+
+.results-summary-bar { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 28px; }
+.summary-stat {
+  background: var(--neutral-light); border-radius: var(--radius-md);
+  padding: 16px; text-align: center; border: 1px solid var(--neutral-med);
+}
+.stat-number { font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.stat-number.green { color: var(--green); }
+.stat-number.gold { color: var(--gold); }
+.stat-number.red { color: var(--red); }
+.stat-label { font-size: 12px; color: var(--neutral-dark); font-weight: 500; }
+
+/* Theme Cards */
+.theme-card {
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1.5px solid var(--neutral-med); overflow: hidden;
+  margin-bottom: 20px; box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast);
+  animation: scaleIn 0.4s ease forwards;
+}
+.theme-card:hover { box-shadow: var(--shadow-md); }
+
+.theme-card-header {
+  padding: 16px 20px; display: flex; align-items: center;
+  justify-content: space-between; border-bottom: 1px solid var(--neutral-med);
+}
+.theme-number { font-size: 13px; font-weight: 700; color: var(--teal); letter-spacing: 0.5px; }
+
+.theme-rating {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+}
+.rating-strong { background: var(--green-bg); color: var(--green); border: 1px solid rgba(96,135,12,0.2); }
+.rating-develop { background: var(--gold-bg); color: #B08A10; border: 1px solid rgba(212,160,23,0.25); }
+.rating-weak { background: var(--red-bg); color: var(--red); border: 1px solid rgba(197,90,90,0.2); }
+
+.theme-card-body { padding: 20px; }
+.theme-statement {
+  font-size: 16px; font-weight: 600; color: var(--text-primary);
+  line-height: 1.5; margin-bottom: 16px; padding-bottom: 16px;
+  border-bottom: 1px dashed var(--neutral-med);
+}
+
+.theme-details { display: grid; gap: 12px; }
+.theme-detail { display: grid; grid-template-columns: 140px 1fr; gap: 8px; font-size: 14px; }
+.detail-label {
+  font-weight: 600; color: var(--teal); font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.5px; padding-top: 2px;
+}
+.detail-value { color: var(--text-secondary); line-height: 1.6; }
+
+.strength-bar-container { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+.strength-bar-bg { flex: 1; height: 8px; background: var(--neutral-med); border-radius: 4px; overflow: hidden; }
+.strength-bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.strength-bar-fill.strong { background: var(--green); width: 100%; }
+.strength-bar-fill.develop { background: var(--gold); width: 60%; }
+.strength-bar-fill.weak { background: var(--red); width: 30%; }
+
+/* Recommendations */
+.recs-title {
+  font-size: 18px; font-weight: 700; color: var(--text-primary);
+  margin-bottom: 16px; margin-top: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.recs-title svg { width: 22px; height: 22px; color: var(--gold); }
+
+.rec-item {
+  background: var(--neutral-light); border-radius: var(--radius-md);
+  padding: 16px 20px; margin-bottom: 12px; border-left: 4px solid var(--gold);
+}
+.rec-item-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.rec-item-text { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* CTA */
+.cta-section {
+  background: linear-gradient(135deg, var(--teal-bg), rgba(96,135,12,0.04));
+  border: 1.5px solid rgba(94,136,148,0.15);
+  border-radius: var(--radius-lg); padding: 32px; text-align: center; margin-top: 28px;
+}
+.cta-title { font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+.cta-text {
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7;
+  margin-bottom: 20px; max-width: 500px; margin-left: auto; margin-right: auto;
+}
+.cta-links { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+.download-bar {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; padding: 20px 0; flex-wrap: wrap;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center; padding: 24px 0 8px;
+  font-size: 12px; color: var(--neutral-dark); margin-top: auto;
+}
+.app-footer a { color: var(--teal); text-decoration: none; font-weight: 500; }
+.app-footer a:hover { text-decoration: underline; }
+
+/* Generating */
+.generating-indicator {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 60px 20px; gap: 20px;
+}
+.gen-dots { display: flex; gap: 8px; }
+.gen-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--teal); animation: dotPulse 1.4s ease infinite;
+}
+.gen-dot:nth-child(2) { animation-delay: 0.2s; }
+.gen-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.1); }
+}
+.gen-text { font-size: 16px; font-weight: 600; color: var(--teal); }
+.gen-subtext { font-size: 13px; color: var(--neutral-dark); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .app-container { padding: 16px 12px 32px; }
+  .card { padding: 28px 20px; }
+  .welcome-card { padding: 36px 20px 32px; }
+  .welcome-title { font-size: 24px; }
+  .welcome-features { grid-template-columns: 1fr; gap: 10px; }
+  .feature-item { padding: 14px; display: flex; align-items: center; gap: 12px; text-align: left; }
+  .feature-icon { margin: 0; flex-shrink: 0; }
+  .results-summary-bar { grid-template-columns: 1fr; }
+  .theme-detail { grid-template-columns: 1fr; }
+  .step-connector { width: 32px; }
+  .step-label { font-size: 10px; }
+  .nav-buttons { flex-direction: column-reverse; }
+  .nav-buttons .btn { width: 100%; }
+  .cta-links { flex-direction: column; }
+  .cta-links .btn { width: 100%; }
+  .download-bar { flex-direction: column; }
+  .download-bar .btn { width: 100%; }
+}
+
+/* Print */
+@media print {
+  body { background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body::before { display: none; }
+  .app-container { max-width: 100%; padding: 0; }
+  .app-header { padding: 20px 0 12px; }
+  .progress-container, .nav-buttons, .download-bar, .cta-section { display: none !important; }
+  .screen { display: none !important; }
+  .screen#screen-results { display: block !important; opacity: 1 !important; transform: none !important; animation: none !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd; break-inside: avoid; padding: 24px; }
+  .theme-card { box-shadow: none !important; break-inside: avoid; }
+  .print-inputs-summary { display: block !important; break-inside: avoid; }
+  .print-cta { display: block !important; text-align: center; padding: 20px; margin-top: 16px; border-top: 2px solid var(--teal); }
+  .app-footer { padding: 12px 0; }
+}
+
+.print-inputs-summary { display: none; }
+.print-cta { display: none; }
+
+.print-summary-item { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--neutral-med); }
+.print-summary-item:last-child { border-bottom: none; }
+.print-summary-label { font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+.print-summary-value { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <header class="app-header">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-text">Ayo SCG</span>
+    </div>
+  </header>
+
+  <div class="progress-container" id="progressBar">
+    <div class="progress-steps">
+      <div class="progress-step active" data-step="1">
+        <div class="step-dot">1</div><span class="step-label">Company</span>
+      </div>
+      <div class="step-connector" data-conn="1"></div>
+      <div class="progress-step" data-step="2">
+        <div class="step-dot">2</div><span class="step-label">Opportunity</span>
+      </div>
+      <div class="step-connector" data-conn="2"></div>
+      <div class="progress-step" data-step="3">
+        <div class="step-dot">3</div><span class="step-label">Positioning</span>
+      </div>
+      <div class="step-connector" data-conn="3"></div>
+      <div class="progress-step" data-step="4">
+        <div class="step-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <span class="step-label">Results</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME -->
+  <div class="screen active" id="screen-welcome">
+    <div class="card welcome-card">
+      <div class="welcome-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Capture Strategy Tool
+      </div>
+      <h1 class="welcome-title">Win Theme Builder</h1>
+      <p class="welcome-subtitle">Craft the Story That Wins Your Next Federal Contract</p>
+      <p class="welcome-desc">
+        Win themes are the backbone of every competitive proposal. They tell the evaluation team exactly why your company is the right choice. This tool walks you through building structured, evaluation-ready win themes that connect your strengths directly to what the government is scoring.
+      </p>
+      <div class="welcome-features">
+        <div class="feature-item">
+          <div class="feature-icon fi-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <span class="feature-text">3 to 5 draft win themes tied to evaluation criteria</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <span class="feature-text">Strength ratings with actionable guidance</span>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon fi-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          <span class="feature-text">Downloadable branded report for your capture file</span>
+        </div>
+      </div>
+      <div class="welcome-meta">
+        <div class="meta-item">
+          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          10 to 15 minutes
+        </div>
+        <div class="meta-item">
+          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          12 questions across 3 sections
+        </div>
+      </div>
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Your information stays in your browser. We do not collect or store your data.
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="startBuilder()">
+        Get Started
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: Your Company -->
+  <div class="screen" id="screen-1">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-number">Section 1 of 3</div>
+        <h2 class="section-title">Your Company</h2>
+        <p class="section-desc">Start with who you are and what sets your company apart. This forms the foundation of every win theme.</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="companyName">What is your company name?</label>
+        <input class="form-input" type="text" id="companyName" placeholder="e.g., Apex Defense Solutions" autocomplete="off">
+        <div class="error-msg" id="err-companyName">Please enter your company name.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="competencies">What are your top 3 to 5 core competencies or service areas?</label>
+        <span class="form-hint">List them separated by commas. Be specific. For example: cybersecurity monitoring, cloud migration, zero trust architecture.</span>
+        <textarea class="form-textarea" id="competencies" rows="3" placeholder="e.g., IT modernization, cybersecurity, data analytics, cloud infrastructure"></textarea>
+        <div class="error-msg" id="err-competencies">Please list at least one core competency.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="differentiators">What makes your company different from competitors in this space?</label>
+        <span class="form-hint">Think about specific technical approaches, proprietary methods, key personnel, or unique past performance.</span>
+        <textarea class="form-textarea" id="differentiators" rows="4" placeholder="e.g., We developed a proprietary automated compliance scanner that reduced ATO timelines by 40% on our last three contracts..."></textarea>
+        <div class="error-msg" id="err-differentiators">Describe at least one differentiator.</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToScreen('screen-welcome')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Back
+        </button>
+        <button class="btn btn-primary" onclick="validateAndNext(1)">
+          Next: The Opportunity
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: The Opportunity -->
+  <div class="screen" id="screen-2">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-number">Section 2 of 3</div>
+        <h2 class="section-title">The Opportunity</h2>
+        <p class="section-desc">Describe the specific federal opportunity you are pursuing. The more detail you provide about the evaluation criteria, the sharper your win themes will be.</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="solTitle">What is the solicitation title or description?</label>
+        <input class="form-input" type="text" id="solTitle" placeholder="e.g., Enterprise IT Support Services for VA Medical Centers" autocomplete="off">
+        <div class="error-msg" id="err-solTitle">Please enter the solicitation title.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="agency">Which agency is issuing this solicitation?</label>
+        <input class="form-input" type="text" id="agency" placeholder="e.g., Department of Veterans Affairs" autocomplete="off">
+        <div class="error-msg" id="err-agency">Please enter the issuing agency.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="evalFactors">What are the primary evaluation factors listed in the solicitation?</label>
+        <span class="form-hint">If you do not know the exact evaluation factors, describe the main requirements or objectives from the solicitation.</span>
+        <textarea class="form-textarea" id="evalFactors" rows="4" placeholder="e.g., Technical Approach (most important), Past Performance (second), Management Approach, Price (least important)"></textarea>
+        <div class="error-msg" id="err-evalFactors">Please describe the evaluation factors or requirements.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="contractType">What contract type is this?</label>
+        <select class="form-select" id="contractType">
+          <option value="">Select a contract type</option>
+          <option value="Firm Fixed Price">Firm Fixed Price</option>
+          <option value="Cost Reimbursement">Cost Reimbursement</option>
+          <option value="Time and Materials">Time and Materials</option>
+          <option value="Labor Hour">Labor Hour</option>
+          <option value="Not Sure">Not Sure</option>
+        </select>
+        <div class="error-msg" id="err-contractType">Please select a contract type.</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToScreen('screen-1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Back
+        </button>
+        <button class="btn btn-primary" onclick="validateAndNext(2)">
+          Next: Your Positioning
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Your Positioning -->
+  <div class="screen" id="screen-3">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-number">Section 3 of 3</div>
+        <h2 class="section-title">Your Positioning</h2>
+        <p class="section-desc">Connect your track record and competitive landscape to the opportunity. Past performance with measurable results makes the strongest win themes.</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="pastPerf1">Describe your most relevant past performance for this opportunity.</label>
+        <span class="form-hint">Include the contract name, agency, work performed, and any measurable results (dollar values, percentages, timelines met).</span>
+        <textarea class="form-textarea" id="pastPerf1" rows="4" placeholder="e.g., Enterprise Cybersecurity Services, DHS/TSA, provided 24/7 SOC monitoring for 12,000 endpoints, reduced incident response time by 65%, $8.2M contract value..."></textarea>
+        <div class="error-msg" id="err-pastPerf1">Please describe at least one past performance example.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Do you have a second relevant past performance example? <span class="optional-tag">Optional</span></label>
+        <textarea class="form-textarea" id="pastPerf2" rows="3" placeholder="If yes, describe it using the same format above..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Do you have any teaming partners for this pursuit? <span class="optional-tag">Optional</span></label>
+        <span class="form-hint">If yes, list them and what capabilities they bring to your team.</span>
+        <textarea class="form-textarea" id="teamingPartners" rows="3" placeholder="e.g., Partnered with DataVault Inc. (FedRAMP-authorized cloud hosting) and ClearView Analytics (AI/ML data analytics)..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">How would you rate your existing relationship with the customer for this opportunity?</label>
+        <div class="slider-container">
+          <div class="slider-labels">
+            <span class="slider-label-text">No Relationship</span>
+            <span class="slider-label-text">Strong Established Relationship</span>
+          </div>
+          <div class="slider-track" id="relSliderTrack">
+            <div class="slider-fill" id="relSliderFill" style="width:40%"></div>
+            <div class="slider-thumb" id="relSliderThumb" style="left:40%"></div>
+          </div>
+          <div class="slider-dots">
+            <span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span><span class="slider-dot"></span>
+          </div>
+          <div class="slider-value-display" id="relSliderValue">3 out of 5</div>
+        </div>
+        <input type="hidden" id="customerRelationship" value="3">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Who are your primary competitors for this opportunity, and what are their strengths? <span class="optional-tag">Optional</span></label>
+        <textarea class="form-textarea" id="competitors" rows="3" placeholder="e.g., Incumbent is NovaTech Systems, strong in cloud services but weaker in cybersecurity compliance..."></textarea>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToScreen('screen-2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Back
+        </button>
+        <button class="btn btn-gold btn-lg" onclick="validateAndGenerate()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Build My Win Themes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATING -->
+  <div class="screen" id="screen-generating">
+    <div class="card">
+      <div class="generating-indicator">
+        <div class="gen-dots"><div class="gen-dot"></div><div class="gen-dot"></div><div class="gen-dot"></div></div>
+        <div class="gen-text">Building Your Win Themes</div>
+        <div class="gen-subtext">Analyzing your inputs against evaluation criteria...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="card">
+      <div class="results-header">
+        <div class="results-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Analysis Complete
+        </div>
+        <h2 class="results-title">Your Win Themes</h2>
+        <p class="results-company" id="resultsCompany"></p>
+      </div>
+      <div class="results-summary-bar" id="resultsSummary"></div>
+      <div id="themesContainer"></div>
+      <div class="recommendations-section" id="recsContainer"></div>
+      <div class="print-inputs-summary" id="printInputsSummary">
+        <div class="card" style="margin-top:20px;">
+          <h3 style="font-size:18px; font-weight:700; color:var(--text-primary); margin-bottom:16px;">Input Summary</h3>
+          <div id="printInputsList"></div>
+        </div>
+      </div>
+      <div class="print-cta">
+        <p style="font-size:14px; color:var(--text-secondary); margin-bottom:4px;">Need expert guidance refining your win themes and building a capture strategy?</p>
+        <p style="font-size:15px; font-weight:700; color:var(--teal);">www.ayoscg.com &nbsp;|&nbsp; info@ayoscg.com</p>
+      </div>
+    </div>
+
+    <div class="download-bar">
+      <button class="btn btn-primary" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Your Results
+      </button>
+      <button class="btn btn-secondary" onclick="startOver()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        Start Over
+      </button>
+    </div>
+
+    <div class="cta-section">
+      <h3 class="cta-title">Ready to Sharpen Your Competitive Edge?</h3>
+      <p class="cta-text">
+        Win themes are just one piece of a winning capture strategy. Ayo SCG's capture management team can help you refine these themes, develop your technical approach, and position your proposal to score higher with evaluators.
+      </p>
+      <div class="cta-links">
+        <a href="https://www.ayoscg.com" target="_blank" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Visit www.ayoscg.com
+        </a>
+        <a href="mailto:info@ayoscg.com" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email info@ayoscg.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    &copy; 2026 Ayo Strategic Consulting Group. All rights reserved. &nbsp;|&nbsp; <a href="https://www.ayoscg.com" target="_blank">www.ayoscg.com</a>
+  </footer>
+</div>
+
+<script>
+let currentScreen = 'screen-welcome';
+let sliderValue = 3;
+
+/* Slider */
+(function initSlider() {
+  const track = document.getElementById('relSliderTrack');
+  const fill = document.getElementById('relSliderFill');
+  const thumb = document.getElementById('relSliderThumb');
+  const display = document.getElementById('relSliderValue');
+  const hidden = document.getElementById('customerRelationship');
+  let dragging = false;
+  const labels = ['No Relationship','Minimal Contact','Some Interaction','Good Working Relationship','Strong Established Relationship'];
+
+  function updateSlider(val) {
+    sliderValue = Math.max(1, Math.min(5, val));
+    const pct = ((sliderValue - 1) / 4) * 100;
+    fill.style.width = pct + '%';
+    thumb.style.left = pct + '%';
+    hidden.value = sliderValue;
+    display.textContent = sliderValue + ' \u2014 ' + labels[sliderValue - 1];
+  }
+
+  function posToVal(x) {
+    const rect = track.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+    return Math.round(pct * 4) + 1;
+  }
+
+  thumb.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+  track.addEventListener('mousedown', e => { dragging = true; updateSlider(posToVal(e.clientX)); });
+  document.addEventListener('mousemove', e => { if (dragging) updateSlider(posToVal(e.clientX)); });
+  document.addEventListener('mouseup', () => { dragging = false; });
+  thumb.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); });
+  track.addEventListener('touchstart', e => { dragging = true; updateSlider(posToVal(e.touches[0].clientX)); });
+  document.addEventListener('touchmove', e => { if (dragging) updateSlider(posToVal(e.touches[0].clientX)); });
+  document.addEventListener('touchend', () => { dragging = false; });
+  updateSlider(3);
+})();
+
+/* Navigation */
+function goToScreen(targetId) {
+  const current = document.querySelector('.screen.active');
+  if (current) {
+    current.classList.add('slide-out');
+    current.addEventListener('animationend', function handler() {
+      current.classList.remove('active', 'slide-out');
+      current.style.display = 'none';
+      showScreen(targetId);
+      current.removeEventListener('animationend', handler);
+    });
+  } else { showScreen(targetId); }
+}
+
+function showScreen(id) {
+  const el = document.getElementById(id);
+  el.style.display = '';
+  el.classList.add('active');
+  currentScreen = id;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const bar = document.getElementById('progressBar');
+  const stepMap = { 'screen-welcome':0, 'screen-1':1, 'screen-2':2, 'screen-3':3, 'screen-generating':4, 'screen-results':4 };
+  const current = stepMap[currentScreen] || 0;
+  if (current === 0) { bar.classList.remove('visible'); return; }
+  bar.classList.add('visible');
+  document.querySelectorAll('.progress-step').forEach((step, i) => {
+    const n = i + 1;
+    step.classList.remove('active', 'completed');
+    if (n < current) step.classList.add('completed');
+    else if (n === current) step.classList.add('active');
+  });
+  document.querySelectorAll('.step-connector').forEach((conn, i) => {
+    conn.classList.toggle('filled', (i + 1) < current);
+  });
+}
+
+function startBuilder() { goToScreen('screen-1'); }
+
+function startOver() {
+  document.querySelectorAll('input[type="text"], textarea').forEach(el => { el.value = ''; });
+  document.getElementById('contractType').selectedIndex = 0;
+  sliderValue = 3;
+  document.getElementById('customerRelationship').value = '3';
+  goToScreen('screen-welcome');
+}
+
+/* Validation */
+function validateAndNext(section) {
+  clearErrors();
+  let valid = true;
+  if (section === 1) {
+    if (!val('companyName')) { showErr('companyName'); valid = false; }
+    if (!val('competencies')) { showErr('competencies'); valid = false; }
+    if (!val('differentiators')) { showErr('differentiators'); valid = false; }
+    if (valid) goToScreen('screen-2');
+  } else if (section === 2) {
+    if (!val('solTitle')) { showErr('solTitle'); valid = false; }
+    if (!val('agency')) { showErr('agency'); valid = false; }
+    if (!val('evalFactors')) { showErr('evalFactors'); valid = false; }
+    if (!document.getElementById('contractType').value) { showErr('contractType'); valid = false; }
+    if (valid) goToScreen('screen-3');
+  }
+}
+
+function validateAndGenerate() {
+  clearErrors();
+  if (!val('pastPerf1')) { showErr('pastPerf1'); return; }
+  goToScreen('screen-generating');
+  setTimeout(generateResults, 1800);
+}
+
+function val(id) { return document.getElementById(id).value.trim().length > 0; }
+function showErr(id) {
+  const input = document.getElementById(id);
+  const err = document.getElementById('err-' + id);
+  if (input) input.classList.add('error');
+  if (err) err.classList.add('visible');
+}
+function clearErrors() {
+  document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+  document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('visible'));
+}
+
+/* Gather */
+function gatherInputs() {
+  return {
+    companyName: document.getElementById('companyName').value.trim(),
+    competencies: document.getElementById('competencies').value.trim(),
+    differentiators: document.getElementById('differentiators').value.trim(),
+    solTitle: document.getElementById('solTitle').value.trim(),
+    agency: document.getElementById('agency').value.trim(),
+    evalFactors: document.getElementById('evalFactors').value.trim(),
+    contractType: document.getElementById('contractType').value,
+    pastPerf1: document.getElementById('pastPerf1').value.trim(),
+    pastPerf2: document.getElementById('pastPerf2').value.trim(),
+    teamingPartners: document.getElementById('teamingPartners').value.trim(),
+    customerRelationship: parseInt(document.getElementById('customerRelationship').value),
+    competitors: document.getElementById('competitors').value.trim()
+  };
+}
+
+/* Generation Engine */
+function generateResults() {
+  const d = gatherInputs();
+  const competencies = d.competencies.split(',').map(s => s.trim()).filter(Boolean);
+  const evalFactors = parseEvalFactors(d.evalFactors);
+  const themes = buildWinThemes(d, competencies, evalFactors);
+  const recs = buildRecommendations(themes, d);
+  renderResults(d, themes, recs);
+  goToScreen('screen-results');
+}
+
+function parseEvalFactors(text) {
+  const factors = [];
+  text.split(/[,;\n]/).map(s => s.trim()).filter(Boolean).forEach(line => {
+    const cleaned = line.replace(/\(.*?\)/g, '').replace(/^\d+[\.\)]\s*/, '').trim();
+    if (cleaned.length > 2) factors.push(cleaned);
+  });
+  if (factors.length === 0) factors.push(text.trim());
+  return factors;
+}
+
+function buildWinThemes(d, competencies, evalFactors) {
+  const themes = [];
+  const hasPP2 = d.pastPerf2.length > 0;
+  const hasTeaming = d.teamingPartners.length > 0;
+  const hasCompetitors = d.competitors.length > 0;
+  const relStrength = d.customerRelationship;
+  const pp1HasMetrics = /\d+%|\$[\d,.]+|\d+\s*(month|year|day|week|hour|endpoint|user|system|site)/i.test(d.pastPerf1);
+  const pp2HasMetrics = hasPP2 && /\d+%|\$[\d,.]+|\d+\s*(month|year|day|week|hour|endpoint|user|system|site)/i.test(d.pastPerf2);
+
+  // Theme 1: Core Competency -> Primary Factor
+  const primaryFactor = evalFactors[0] || 'the technical requirements';
+  const primaryComp = competencies[0] || d.competencies;
+  const t1Rating = pp1HasMetrics ? 'strong' : 'develop';
+  themes.push({
+    number: 1,
+    statement: d.companyName + ' delivers proven ' + primaryComp + ' capability directly aligned to ' + d.agency + '\u2019s ' + primaryFactor + ' requirements, backed by demonstrated performance with measurable outcomes on comparable federal contracts.',
+    strength: primaryComp,
+    criterion: primaryFactor,
+    evidence: pp1HasMetrics
+      ? 'Supported by past performance: ' + truncate(d.pastPerf1, 250) + '. The presence of quantifiable results strengthens evaluator confidence.'
+      : 'Past performance reference provided: ' + truncate(d.pastPerf1, 200) + '. Adding specific metrics (cost savings, timeline improvements, user counts) would significantly strengthen this theme.',
+    rating: t1Rating,
+    ratingLabel: t1Rating === 'strong' ? 'Strong Theme' : 'Needs Development'
+  });
+
+  // Theme 2: Differentiator
+  const secondFactor = evalFactors[1] || evalFactors[0] || 'key evaluation criteria';
+  const diffRating = d.differentiators.length > 80 && pp1HasMetrics ? 'strong' : d.differentiators.length > 40 ? 'develop' : 'weak';
+  themes.push({
+    number: 2,
+    statement: d.companyName + '\u2019s unique approach' + (d.differentiators.length > 0 ? ', including ' + extractFirstPhrase(d.differentiators) + ',' : '') + ' provides ' + d.agency + ' with a differentiated solution that reduces risk and maximizes value for ' + truncate(d.solTitle, 80) + '.',
+    strength: 'Competitive differentiators: ' + truncate(d.differentiators, 150),
+    criterion: secondFactor,
+    evidence: d.differentiators.length > 80
+      ? 'The differentiators described are specific enough to distinguish ' + d.companyName + ' from competitors. ' + (hasCompetitors ? 'Understanding competitor weaknesses (' + truncate(d.competitors, 100) + ') further sharpens this positioning.' : 'Adding known competitor weaknesses would further sharpen this positioning.')
+      : 'The differentiators need more specificity. Generic differentiators (e.g., "experienced team" or "quality service") will not score well. Include proprietary methods, tools, certifications, or process innovations.',
+    rating: diffRating,
+    ratingLabel: diffRating === 'strong' ? 'Strong Theme' : diffRating === 'develop' ? 'Needs Development' : 'Weak Theme'
+  });
+
+  // Theme 3: Past Performance / Risk
+  const ppFactor = evalFactors.find(f => /past\s*performance|experience|track\s*record/i.test(f)) || evalFactors[1] || 'past performance evaluation';
+  const ppRating = pp1HasMetrics && hasPP2 ? 'strong' : pp1HasMetrics || hasPP2 ? 'develop' : 'weak';
+  themes.push({
+    number: 3,
+    statement: d.companyName + ' offers ' + d.agency + ' a low-risk solution supported by ' + (hasPP2 ? 'multiple' : 'direct') + ' past performance reference' + (hasPP2 ? 's' : '') + ' that demonstrate' + (hasPP2 ? '' : 's') + ' successful delivery on requirements directly comparable to ' + truncate(d.solTitle, 60) + '.',
+    strength: 'Relevant past performance' + (hasPP2 ? ' (two references)' : ' (one reference)'),
+    criterion: ppFactor,
+    evidence: hasPP2
+      ? 'Two past performance references provided. Primary: ' + truncate(d.pastPerf1, 120) + '. Secondary: ' + truncate(d.pastPerf2, 120) + '.' + (pp1HasMetrics || pp2HasMetrics ? ' Measurable results are present, which strengthens evaluator confidence.' : ' Adding measurable results to both references would raise this theme to Strong.')
+      : 'Only one past performance reference was provided: ' + truncate(d.pastPerf1, 180) + '. Adding a second reference that covers different aspects of the solicitation requirements would strengthen this theme and reduce the evaluator\u2019s perception of risk.',
+    rating: ppRating,
+    ratingLabel: ppRating === 'strong' ? 'Strong Theme' : ppRating === 'develop' ? 'Needs Development' : 'Weak Theme'
+  });
+
+  // Theme 4: Teaming or Relationship or Breadth
+  if (hasTeaming) {
+    const teamFactor = evalFactors[2] || evalFactors[0] || 'management approach';
+    const teamRating = d.teamingPartners.length > 60 ? 'develop' : 'weak';
+    themes.push({
+      number: 4,
+      statement: d.companyName + '\u2019s strategic teaming arrangement delivers comprehensive coverage across all performance requirements, combining prime contractor expertise with specialized partner capabilities to meet ' + d.agency + '\u2019s full scope of needs under this ' + d.contractType + ' effort.',
+      strength: 'Teaming arrangement: ' + truncate(d.teamingPartners, 150),
+      criterion: teamFactor,
+      evidence: 'Teaming partners described: ' + truncate(d.teamingPartners, 200) + '. To strengthen this theme, specify each partner\u2019s role mapped to specific PWS sections or evaluation criteria. Show how the team structure reduces performance risk through clearly defined responsibilities.',
+      rating: teamRating,
+      ratingLabel: teamRating === 'develop' ? 'Needs Development' : 'Weak Theme'
+    });
+  } else if (relStrength >= 4) {
+    const relFactor = evalFactors[1] || 'understanding of requirements';
+    themes.push({
+      number: 4,
+      statement: d.companyName + '\u2019s established working relationship with ' + d.agency + ' enables a rapid transition and deep understanding of the operational environment, reducing onboarding risk and accelerating time to full performance on ' + truncate(d.solTitle, 60) + '.',
+      strength: 'Customer relationship rated ' + relStrength + ' out of 5',
+      criterion: relFactor,
+      evidence: 'A strong customer relationship indicates ' + d.companyName + ' has institutional knowledge that competitors would need months to develop. To maximize this theme, reference specific knowledge of the customer\u2019s environment, pain points, or strategic priorities in the proposal. Avoid stating the relationship directly (evaluators cannot score it); instead, show the knowledge that only comes from proximity.',
+      rating: 'develop',
+      ratingLabel: 'Needs Development'
+    });
+  } else if (competencies.length >= 3) {
+    const scopeFactor = evalFactors[2] || evalFactors[0] || 'scope coverage';
+    themes.push({
+      number: 4,
+      statement: d.companyName + ' brings integrated capabilities across ' + competencies.slice(0, 3).join(', ') + (competencies.length > 3 ? ', and ' + competencies.slice(3).join(', ') : '') + ', enabling a unified approach to ' + d.agency + '\u2019s requirements that eliminates the coordination risks inherent in multi-vendor solutions.',
+      strength: 'Breadth of capabilities: ' + competencies.join(', '),
+      criterion: scopeFactor,
+      evidence: 'Multiple competency areas identified. This theme is strongest when each listed competency connects to a specific SOW requirement. If any competency area lacks supporting past performance, it becomes an assertion rather than evidence and will not score well.',
+      rating: pp1HasMetrics ? 'develop' : 'weak',
+      ratingLabel: pp1HasMetrics ? 'Needs Development' : 'Weak Theme'
+    });
+  }
+
+  // Theme 5: Contract Type
+  if (themes.length < 5 && d.contractType !== 'Not Sure') {
+    const mgmtFactor = evalFactors.find(f => /management|transition|staffing/i.test(f)) || evalFactors[evalFactors.length - 1] || 'management approach';
+    themes.push({
+      number: themes.length + 1,
+      statement: d.companyName + '\u2019s demonstrated success managing ' + d.contractType + ' contracts ensures ' + d.agency + ' receives transparent cost management, predictable deliverables, and proactive risk mitigation throughout the period of performance.',
+      strength: 'Contract type experience: ' + d.contractType,
+      criterion: mgmtFactor,
+      evidence: 'This theme requires evidence that ' + d.companyName + ' has managed ' + d.contractType + ' contracts successfully. Reference specific contracts of this type from past performance, highlighting on-time delivery, within-budget performance, or EVM metrics if applicable. Without this evidence, the theme remains an unsubstantiated assertion.',
+      rating: 'develop',
+      ratingLabel: 'Needs Development'
+    });
+  }
+
+  return themes.slice(0, 5);
+}
+
+function buildRecommendations(themes, d) {
+  const recs = [];
+  const weakThemes = themes.filter(t => t.rating === 'weak');
+  const developThemes = themes.filter(t => t.rating === 'develop');
+  const hasPP2 = d.pastPerf2.length > 0;
+  const pp1HasMetrics = /\d+%|\$[\d,.]+|\d+\s*(month|year|day|week|hour|endpoint|user|system|site)/i.test(d.pastPerf1);
+
+  if (weakThemes.length > 0) {
+    recs.push({
+      title: 'Address Weak Themes Before Proposal Writing',
+      text: 'You have ' + weakThemes.length + ' theme' + (weakThemes.length > 1 ? 's' : '') + ' rated as Weak. These will not score well as written. For each, you need to either add concrete evidence from your past performance or remove the theme and replace it with one you can substantiate. An evaluator cannot give credit for capabilities you claim but do not prove.'
+    });
+  }
+  if (!hasPP2) {
+    recs.push({
+      title: 'Develop a Second Past Performance Reference',
+      text: 'You provided only one past performance example. Most federal evaluations benefit from multiple references that demonstrate different aspects of the required scope. Identify a second contract that complements your primary reference by covering different technical requirements, a different agency, or a different scale of effort.'
+    });
+  }
+  if (!pp1HasMetrics) {
+    recs.push({
+      title: 'Add Measurable Results to Past Performance',
+      text: 'Your past performance description lacks specific metrics. Evaluators respond to numbers: cost savings percentages, timeline improvements, uptime rates, number of users served, contract values. Go back to your performance records and pull at least two to three quantifiable outcomes for each reference.'
+    });
+  }
+  if (d.differentiators.length < 80) {
+    recs.push({
+      title: 'Deepen Your Differentiators',
+      text: 'Your differentiator description is too brief to build a compelling theme around. Ask yourself: What would a competitor have to invest time and money to replicate? That is your real differentiator. Proprietary tools, patented processes, specialized certifications, or team members with rare expertise all qualify. Generic claims like "experienced team" or "commitment to quality" do not differentiate.'
+    });
+  }
+  if (d.customerRelationship <= 2) {
+    recs.push({
+      title: 'Invest in Customer Engagement Before the Proposal',
+      text: 'Your customer relationship is rated ' + d.customerRelationship + ' out of 5. Proposals written without customer insight are significantly disadvantaged because you are guessing at pain points instead of addressing known priorities. If the solicitation timeline allows, pursue industry day attendance, submit meaningful questions during the Q&A period, and request any available briefings.'
+    });
+  }
+  if (developThemes.length > 0 && recs.length < 5) {
+    recs.push({
+      title: 'Strengthen "Needs Development" Themes with Specifics',
+      text: 'You have ' + developThemes.length + ' theme' + (developThemes.length > 1 ? 's' : '') + ' rated as Needs Development. The gap between these and a Strong rating is typically one of specificity. For each, ensure the theme references a specific evaluation criterion by name, ties to a specific past performance example, and includes at least one measurable outcome.'
+    });
+  }
+  if (d.competitors.length === 0 && recs.length < 5) {
+    recs.push({
+      title: 'Research Your Competitive Landscape',
+      text: 'You did not identify competitors. Knowing who you are bidding against and what their strengths are allows you to position your win themes to highlight areas where you are strongest and they are weakest. Check FPDS, USASpending, or GovWin for incumbent and competitor data on similar contracts with this agency.'
+    });
+  }
+  return recs.slice(0, 5);
+}
+
+/* Render */
+function renderResults(d, themes, recs) {
+  document.getElementById('resultsCompany').textContent = d.companyName + ' \u2014 ' + d.solTitle;
+
+  const strong = themes.filter(t => t.rating === 'strong').length;
+  const develop = themes.filter(t => t.rating === 'develop').length;
+  const weak = themes.filter(t => t.rating === 'weak').length;
+
+  document.getElementById('resultsSummary').innerHTML =
+    '<div class="summary-stat"><div class="stat-number green">' + strong + '</div><div class="stat-label">Strong Themes</div></div>' +
+    '<div class="summary-stat"><div class="stat-number gold">' + develop + '</div><div class="stat-label">Needs Development</div></div>' +
+    '<div class="summary-stat"><div class="stat-number red">' + weak + '</div><div class="stat-label">Weak Themes</div></div>';
+
+  const container = document.getElementById('themesContainer');
+  container.innerHTML = '';
+  themes.forEach((t, i) => {
+    const ratingClass = t.rating === 'strong' ? 'rating-strong' : t.rating === 'develop' ? 'rating-develop' : 'rating-weak';
+    const barClass = t.rating === 'strong' ? 'strong' : t.rating === 'develop' ? 'develop' : 'weak';
+    const card = document.createElement('div');
+    card.className = 'theme-card';
+    card.style.animationDelay = (i * 0.12) + 's';
+    card.innerHTML =
+      '<div class="theme-card-header"><span class="theme-number">WIN THEME ' + t.number + '</span><span class="theme-rating ' + ratingClass + '">' + t.ratingLabel + '</span></div>' +
+      '<div class="theme-card-body">' +
+        '<div class="theme-statement">' + escHtml(t.statement) + '</div>' +
+        '<div class="strength-bar-container"><div class="strength-bar-bg"><div class="strength-bar-fill ' + barClass + '"></div></div></div>' +
+        '<div class="theme-details" style="margin-top:16px;">' +
+          '<div class="theme-detail"><span class="detail-label">Strength</span><span class="detail-value">' + escHtml(t.strength) + '</span></div>' +
+          '<div class="theme-detail"><span class="detail-label">Eval Criterion</span><span class="detail-value">' + escHtml(t.criterion) + '</span></div>' +
+          '<div class="theme-detail"><span class="detail-label">Evidence</span><span class="detail-value">' + escHtml(t.evidence) + '</span></div>' +
+        '</div>' +
+      '</div>';
+    container.appendChild(card);
+  });
+
+  const recsContainer = document.getElementById('recsContainer');
+  if (recs.length > 0) {
+    let html = '<div class="recs-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Recommendations to Strengthen Your Position</div>';
+    recs.forEach(r => {
+      html += '<div class="rec-item"><div class="rec-item-title">' + escHtml(r.title) + '</div><div class="rec-item-text">' + escHtml(r.text) + '</div></div>';
+    });
+    recsContainer.innerHTML = html;
+  } else { recsContainer.innerHTML = ''; }
+
+  const inputs = [
+    ['Company', d.companyName], ['Core Competencies', d.competencies],
+    ['Differentiators', d.differentiators], ['Solicitation', d.solTitle],
+    ['Agency', d.agency], ['Evaluation Factors', d.evalFactors],
+    ['Contract Type', d.contractType], ['Past Performance (Primary)', d.pastPerf1],
+    ['Past Performance (Secondary)', d.pastPerf2 || 'Not provided'],
+    ['Teaming Partners', d.teamingPartners || 'Not provided'],
+    ['Customer Relationship', d.customerRelationship + ' out of 5'],
+    ['Known Competitors', d.competitors || 'Not provided']
+  ];
+  document.getElementById('printInputsList').innerHTML = inputs.map(([l, v]) =>
+    '<div class="print-summary-item"><div class="print-summary-label">' + l + '</div><div class="print-summary-value">' + escHtml(v) + '</div></div>'
+  ).join('');
+}
+
+/* Utilities */
+function truncate(str, max) { return !str ? '' : str.length > max ? str.substring(0, max).trim() + '...' : str; }
+function extractFirstPhrase(text) {
+  const parts = text.split(/[.,;]/).filter(Boolean);
+  return truncate((parts[0] || text).trim(), 80);
+}
+function escHtml(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+</script>
+</body>
+</html>
